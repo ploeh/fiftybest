@@ -58,19 +58,23 @@ public class RestaurantsModel(FiftyBestData data) : PageModel
         }
 
         var rName = RestaurantName.FromUrlSegment(name);
+        var aliasGroup = data.Aliases.FirstOrDefault(
+            a => a.Key == rName.Name || a.Value.Contains(rName.Name));
+        var canonicalName = new RestaurantName(aliasGroup.Key ?? rName.Name);
         // Look up the restaurant based on the parameters, so as to avoid
         // cross-site scripting attacks. DON'T TRUST INPUT!
-        var id = new RestaurantId(new CityId(country, city), rName);
+        var id = new RestaurantId(new CityId(country, city), canonicalName);
         if (data.Restaurants.TryGetValue(id, out var rankings))
         {
             Country = country;
             City = city;
             Name = rName;
-            Aliases = data.Aliases.TryGetValue(
-                rName.Name,
-                out var aliases)
-                ? aliases
-                : [];
+            Aliases = aliasGroup.Key is null
+                ? []
+                : new[] { aliasGroup.Key }
+                    .Concat(aliasGroup.Value)
+                    .Where(a => a != rName.Name)
+                    .ReadOnly();
             Rankings = rankings;
 
             // A streak is a run of rankings from consecutive lists. Since

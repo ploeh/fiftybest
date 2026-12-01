@@ -236,6 +236,54 @@ public sealed class RestaurantsModelTests
             sut.Aliases);
     }
 
+    [Theory]
+    [InlineData(
+        "Frantzén__slash__Lindeberg",
+        "Frantzén/Lindeberg",
+        "Frantzén",
+        "Restaurant Frantzén")]
+    [InlineData(
+        "Restaurant Frantzén",
+        "Restaurant Frantzén",
+        "Frantzén",
+        "Frantzén/Lindeberg")]
+    public void AliasPageShowsRequestedNameAndSharedHistory(
+        string routeName,
+        string name,
+        string firstAlias,
+        string secondAlias)
+    {
+        var data = FiftyBestData.Parse(
+            [
+                (2013, ["12,Frantzén/Lindeberg,Stockholm,Sweden"]),
+                (2019, ["16,Frantzén,Stockholm,Sweden"])
+            ],
+            ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
+        var sut = new RestaurantsModel(data);
+
+        sut.OnGet("Sweden", "Stockholm", routeName);
+
+        Assert.Equal(name, sut.Name?.Name);
+        Assert.Equal([firstAlias, secondAlias], sut.Aliases);
+        Assert.Equal(
+            [new Ranking(2013, 12), new Ranking(2019, 16)],
+            sut.Rankings);
+    }
+
+    [Fact]
+    public void AliasAtAnotherLocationDoesNotResolve()
+    {
+        var data = FiftyBestData.Parse(
+            [(2013, ["12,Frantzén/Lindeberg,Stockholm,Sweden"])],
+            ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
+        var sut = new RestaurantsModel(data);
+
+        sut.OnGet("Sweden", "Gothenburg", "Frantzén__slash__Lindeberg");
+
+        Assert.Null(sut.Name);
+        Assert.Empty(sut.Rankings);
+    }
+
     [Fact]
     public void RestaurantPageWithoutAliasesShowsNone()
     {
