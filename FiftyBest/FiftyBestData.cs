@@ -10,8 +10,7 @@ public sealed class FiftyBestData
     public IReadOnlyDictionary<string, IReadOnlyCollection<string>> Countries { get; }
 
     public FiftyBestData(
-        IReadOnlyDictionary<ushort, IReadOnlyCollection<FiftyBestEntry>> entriesByYear,
-        IReadOnlyDictionary<string, IReadOnlyCollection<string>>? aliases = null)
+        IReadOnlyDictionary<ushort, IReadOnlyCollection<FiftyBestEntry>> entriesByYear)
     {
         EntriesByYear = entriesByYear;
 
