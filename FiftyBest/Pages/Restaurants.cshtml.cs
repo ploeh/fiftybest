@@ -70,12 +70,7 @@ public class RestaurantsModel(FiftyBestData data, AliasDictionary aliases) :
             Country = country;
             City = city;
             Name = rName;
-            Aliases = aliasGroup.Key is null
-                ? []
-                : new[] { aliasGroup.Key }
-                    .Concat(aliasGroup.Value)
-                    .Where(a => a != rName.Name)
-                    .ReadOnly();
+            Aliases = aliases.TryGetValue(rName.Name, out var a) ? a : [];
             Rankings = rankings;
 
             // A streak is a run of rankings from consecutive lists. Since

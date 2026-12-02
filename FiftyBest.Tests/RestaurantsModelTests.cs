@@ -227,7 +227,9 @@ public sealed class RestaurantsModelTests
                 (2019, ["16,Frantzén,Stockholm,Sweden"])
             ],
             ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
-        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
+        var aliases = AliasDictionary.Parse(
+            ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
+        var sut = new RestaurantsModel(data, aliases);
 
         sut.OnGet("Sweden", "Stockholm", "Frantzén");
 
@@ -259,7 +261,9 @@ public sealed class RestaurantsModelTests
                 (2019, ["16,Frantzén,Stockholm,Sweden"])
             ],
             ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
-        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
+        var aliases = AliasDictionary.Parse(
+            ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
+        var sut = new RestaurantsModel(data, aliases);
 
         sut.OnGet("Sweden", "Stockholm", routeName);
 
