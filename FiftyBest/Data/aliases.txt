@@ -1,4 +1,4 @@
 Alain Ducasse,Alain Ducasse au Plaza Athénée
-Bras,Michel Bras,Bras Restaurant
-Frantzén,Frantzén/Lindeberg,Restaurant Frantzén
+Michel Bras,Bras,Bras Restaurant
+Restaurant Frantzén,Frantzén/Lindeberg,Frantzén
 Orfali Bros Bistro,Orfali Bros
