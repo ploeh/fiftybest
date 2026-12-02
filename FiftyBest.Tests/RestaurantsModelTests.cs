@@ -15,7 +15,7 @@ public sealed class RestaurantsModelTests
                     "Stockholm",
                     "Sweden")] }
         });
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         // Notice that the restaurant name is URL-encoded
         sut.OnGet("Sweden", "Stockholm", "Frantzén__slash__Lindeberg");
@@ -33,7 +33,7 @@ public sealed class RestaurantsModelTests
             { 2011, [new FiftyBestEntry(1, name, "Copenhagen", "Denmark")] },
             { 2012, [new FiftyBestEntry(1, name, "Copenhagen", "Denmark")] }
         });
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Denmark", "Copenhagen", "Noma");
 
@@ -55,7 +55,7 @@ public sealed class RestaurantsModelTests
             { 2018, [] },
             { 2019, [new FiftyBestEntry(2, name, "Copenhagen", "Denmark")] }
         });
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Denmark", "Copenhagen", "Noma");
 
@@ -74,7 +74,7 @@ public sealed class RestaurantsModelTests
             // No data for 2020
             { 2021, [new FiftyBestEntry(1, name, "Copenhagen", "Denmark")] }
         });
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Denmark", "Copenhagen", "Noma");
 
@@ -95,7 +95,7 @@ public sealed class RestaurantsModelTests
             { 2017, [] },
             { 2018, [new FiftyBestEntry(2, name, "Copenhagen", "Denmark")] }
         });
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Denmark", "Copenhagen", "Noma");
 
@@ -114,7 +114,7 @@ public sealed class RestaurantsModelTests
             { 2011, [new FiftyBestEntry(1, name, "Copenhagen", "Denmark")] },
             { 2012, [new FiftyBestEntry(1, name, "Copenhagen", "Denmark")] }
         });
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Denmark", "Copenhagen", "Noma");
 
@@ -130,7 +130,7 @@ public sealed class RestaurantsModelTests
             { 2005, [new FiftyBestEntry(33, name, "Copenhagen", "Denmark")] },
             { 2016, [new FiftyBestEntry(5, name, "Copenhagen", "Denmark")] }
         });
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Denmark", "Copenhagen", "Noma");
 
@@ -146,7 +146,7 @@ public sealed class RestaurantsModelTests
         {
             { 2013, [new FiftyBestEntry(12, name, "Copenhagen", "Denmark")] }
         });
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Denmark", "Copenhagen", "Noma");
 
@@ -163,7 +163,7 @@ public sealed class RestaurantsModelTests
             { 2010, [new FiftyBestEntry(1, name, "Copenhagen", "Denmark")] },
             { 2011, [new FiftyBestEntry(1, name, "Copenhagen", "Denmark")] }
         });
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Denmark", "Copenhagen", "Noma");
 
@@ -180,7 +180,7 @@ public sealed class RestaurantsModelTests
             { 2010, [new FiftyBestEntry(1, name, "Copenhagen", "Denmark")] },
             { 2011, [new FiftyBestEntry(1, name, "Copenhagen", "Denmark")] }
         });
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Denmark", "Copenhagen", "Noma");
 
@@ -196,7 +196,7 @@ public sealed class RestaurantsModelTests
         {
             { 2010, [new FiftyBestEntry(1, name, "Copenhagen", "Denmark")] }
         });
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Denmark", "Copenhagen", "Noma");
 
@@ -211,7 +211,7 @@ public sealed class RestaurantsModelTests
         {
             { 2010, [new FiftyBestEntry(50, name, "Copenhagen", "Denmark")] }
         });
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Denmark", "Copenhagen", "Noma");
 
@@ -227,7 +227,7 @@ public sealed class RestaurantsModelTests
                 (2019, ["16,Frantzén,Stockholm,Sweden"])
             ],
             ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Sweden", "Stockholm", "Frantzén");
 
@@ -259,7 +259,7 @@ public sealed class RestaurantsModelTests
                 (2019, ["16,Frantzén,Stockholm,Sweden"])
             ],
             ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Sweden", "Stockholm", routeName);
 
@@ -276,7 +276,7 @@ public sealed class RestaurantsModelTests
         var data = FiftyBestData.Parse(
             [(2013, ["12,Frantzén/Lindeberg,Stockholm,Sweden"])],
             ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Sweden", "Gothenburg", "Frantzén__slash__Lindeberg");
 
@@ -291,7 +291,7 @@ public sealed class RestaurantsModelTests
             [
                 (2021, ["6,Frantzén,Stockholm,Sweden"])
             ]);
-        var sut = new RestaurantsModel(data);
+        var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Sweden", "Stockholm", "Frantzén");
 

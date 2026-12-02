@@ -5,6 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages();
 builder.Services.AddSingleton(FiftyBestData.Load("Data"));
+builder.Services.AddSingleton(AliasDictionary.Load("Data/aliases.txt"));
 
 builder.Services
     .AddAuthentication(options =>

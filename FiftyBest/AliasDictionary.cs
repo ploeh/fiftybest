@@ -38,6 +38,9 @@ public sealed class AliasDictionary(
         return Parse(lines);
     }
 
+    public static AliasDictionary Empty { get; } =
+        new AliasDictionary(new Dictionary<string, IReadOnlyCollection<string>>());
+
     public IEnumerable<string> Keys => dict.Keys;
 
     public IEnumerable<IReadOnlyCollection<string>> Values => dict.Values;
