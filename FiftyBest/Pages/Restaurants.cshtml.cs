@@ -65,12 +65,23 @@ public class RestaurantsModel(FiftyBestData data, AliasDictionary aliases) :
         // Look up the restaurant based on the parameters, so as to avoid
         // cross-site scripting attacks. DON'T TRUST INPUT!
         var id = new RestaurantId(new CityId(country, city), canonicalName);
-        if (data.Restaurants.TryGetValue(id, out var rankings))
+        if (data.Restaurants.TryGetValue(id, out var rs))
         {
             Country = country;
             City = city;
             Name = rName;
             Aliases = aliases.TryGetValue(rName.Name, out var a) ? a : [];
+
+            var rankings = new List<Ranking>(rs);
+            foreach (var alias in Aliases)
+            {
+                var aliasId = new RestaurantId(
+                    new CityId(country, city),
+                    new RestaurantName(alias));
+                if (data.Restaurants.TryGetValue(aliasId, out var ars))
+                    rankings.AddRange(ars);
+            }
+            rankings.Sort((x, y) => x.Year.CompareTo(y.Year));
             Rankings = rankings;
 
             // A streak is a run of rankings from consecutive lists. Since

@@ -60,16 +60,9 @@ public sealed class FiftyBestData
         var entriesByYear = input
             .Select(t => KeyValuePair.Create(
                 t.Year,
-                t.Lines
-                    .Select(FiftyBestEntry.Parse)
-                    .Select(e => canonicalNames.TryGetValue(
-                        e.Name.Name,
-                        out var canonical)
-                        ? e with { Name = new RestaurantName(canonical), ListedAs = e.Name }
-                        : e)
-                    .ReadOnly()))
+                t.Lines.Select(FiftyBestEntry.Parse).ReadOnly()))
             .ToDictionary();
-        return new FiftyBestData(entriesByYear, AliasesByCanonical(aliases));
+        return new FiftyBestData(entriesByYear);
     }
 
     public static FiftyBestData Load(string path)

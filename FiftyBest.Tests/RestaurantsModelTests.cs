@@ -245,10 +245,10 @@ public sealed class RestaurantsModelTests
         "Frantzén",
         "Restaurant Frantzén")]
     [InlineData(
-        "Restaurant Frantzén",
-        "Restaurant Frantzén",
         "Frantzén",
-        "Frantzén/Lindeberg")]
+        "Frantzén",
+        "Frantzén/Lindeberg",
+        "Restaurant Frantzén")]
     public void AliasPageShowsRequestedNameAndSharedHistory(
         string routeName,
         string name,
