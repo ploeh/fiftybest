@@ -60,24 +60,13 @@ public class RestaurantsModel(FiftyBestData data, AliasDictionary aliases) :
         // Look up the restaurant based on the parameters, so as to avoid
         // cross-site scripting attacks. DON'T TRUST INPUT!
         var id = new RestaurantId(new CityId(country, city), rName);
-        if (data.Restaurants.TryGetValue(id, out var rs))
+        if (data.Restaurants.TryGetValue(id, out var rankings))
         {
             Country = country;
             City = city;
             Name = rName;
             Aliases = aliases.TryGetValue(rName.Name, out var a) ? a : [];
-
-            var rankings = new List<Ranking>(rs);
-            foreach (var alias in Aliases)
-            {
-                var aliasId = new RestaurantId(
-                    new CityId(country, city),
-                    new RestaurantName(alias));
-                if (data.Restaurants.TryGetValue(aliasId, out var ars))
-                    rankings.AddRange(ars);
-            }
-            rankings.Sort((x, y) => x.Year.CompareTo(y.Year));
-            Rankings = rankings;
+            Rankings = AddAliasRankings(country, city, rankings);
 
             // A streak is a run of rankings from consecutive lists. Since
             // the rankings are ordered by year, the position of a ranking's
@@ -85,13 +74,45 @@ public class RestaurantsModel(FiftyBestData data, AliasDictionary aliases) :
             // itself, stays the same for as long as a streak lasts.
             var years = data.EntriesByYear.Keys.Order().ToList();
             var ss =
-                from t in rankings.Index()
+                from t in Rankings.Index()
                 let r = t.Item
                 let lead = years.IndexOf(r.Year) - t.Index
                 group r by lead into g
                 select g.ReadOnly();
             Streaks = ss.ReadOnly();
         }
+    }
+
+    /// <summary>
+    /// Add alias rankings to the initial rankings, and sort the result by year.
+    /// </summary>
+    /// <param name="country">The country of the restaurant.</param>
+    /// <param name="city">The city of the restaurant.</param>
+    /// <param name="initial">The initial rankings.</param>
+    /// <returns>The rankings including alias rankings, sorted by year.</returns>
+    /// <remarks>
+    /// <para>
+    /// Precondition: This method assumes that the <see cref="Aliases"/>
+    /// property has been properly initialized with the aliases for the current
+    /// restaurant, if any.
+    /// </para>
+    /// </remarks>
+    private List<Ranking> AddAliasRankings(
+        string country,
+        string city,
+        IReadOnlyCollection<Ranking> initial)
+    {
+        var rankings = new List<Ranking>(initial);
+        foreach (var alias in Aliases)
+        {
+            var aliasId = new RestaurantId(
+                new CityId(country, city),
+                new RestaurantName(alias));
+            if (data.Restaurants.TryGetValue(aliasId, out var ars))
+                rankings.AddRange(ars);
+        }
+        rankings.Sort((x, y) => x.Year.CompareTo(y.Year));
+        return rankings;
     }
 
     public int X(ushort year)
