@@ -8,14 +8,12 @@ public sealed class FiftyBestData
     public IReadOnlyDictionary<RestaurantId, IReadOnlyCollection<Ranking>> Restaurants { get; }
     public IReadOnlyDictionary<CityId, IReadOnlyCollection<Restaurant>> Cities { get; }
     public IReadOnlyDictionary<string, IReadOnlyCollection<string>> Countries { get; }
-    public IReadOnlyDictionary<string, IReadOnlyCollection<string>> Aliases { get; }
 
     public FiftyBestData(
         IReadOnlyDictionary<ushort, IReadOnlyCollection<FiftyBestEntry>> entriesByYear,
         IReadOnlyDictionary<string, IReadOnlyCollection<string>>? aliases = null)
     {
         EntriesByYear = entriesByYear;
-        Aliases = aliases ?? new Dictionary<string, IReadOnlyCollection<string>>();
 
         var rs =
             from kvp in entriesByYear
