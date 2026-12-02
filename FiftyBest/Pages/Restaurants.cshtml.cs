@@ -2,9 +2,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace Ploeh.FiftyBest.Pages;
 
-#pragma warning disable CS9113 // Parameter is unread.
 public class RestaurantsModel(FiftyBestData data, AliasDictionary aliases) :
-#pragma warning restore CS9113 // Parameter is unread.
     PageModel
 {
     public string? Country { get; private set; }
