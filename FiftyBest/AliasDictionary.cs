@@ -3,20 +3,18 @@ using System.Diagnostics.CodeAnalysis;
 
 namespace Ploeh.FiftyBest;
 
-#pragma warning disable CA1710 // Identifiers should have correct suffix
-public sealed class Aliases(
-#pragma warning restore CA1710 // Identifiers should have correct suffix
+public sealed class AliasDictionary(
     IReadOnlyDictionary<string, IReadOnlyCollection<string>> dict) :
     IReadOnlyDictionary<string, IReadOnlyCollection<string>>
 {
-    public static Aliases Parse(IReadOnlyCollection<string> lines)
+    public static AliasDictionary Parse(IReadOnlyCollection<string> lines)
     {
         var dict = new Dictionary<string, IReadOnlyCollection<string>>();
 
         foreach (var line in lines)
             AddLine(dict, line);
 
-        return new Aliases(dict);
+        return new AliasDictionary(dict);
     }
 
     private const StringSplitOptions splitOptions =

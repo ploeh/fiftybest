@@ -1,6 +1,6 @@
 ﻿namespace Ploeh.FiftyBest.Tests;
 
-public sealed class AliasesTests
+public sealed class AliasDictionraryTests
 {
     [Fact]
     public void ParseAliases()
@@ -10,7 +10,7 @@ public sealed class AliasesTests
             "Michel Bras,,Bras, Bras Restaurant  "
             ];
 
-        Aliases actual = Aliases.Parse(lines);
+        AliasDictionary actual = AliasDictionary.Parse(lines);
 
         Assert.Equal(
             ["Frantzén/Lindeberg", "Frantzén"],
