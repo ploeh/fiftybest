@@ -1,19 +1,26 @@
-﻿namespace Ploeh.FiftyBest;
+﻿using System.Collections;
+using System.Diagnostics.CodeAnalysis;
 
-public static class Aliases
+namespace Ploeh.FiftyBest;
+
+#pragma warning disable CA1710 // Identifiers should have correct suffix
+public sealed class Aliases(
+#pragma warning restore CA1710 // Identifiers should have correct suffix
+    IReadOnlyDictionary<string, IReadOnlyCollection<string>> dict) :
+    IReadOnlyDictionary<string, IReadOnlyCollection<string>>
 {
-    public static IReadOnlyDictionary<string, IReadOnlyCollection<string>> Parse(
-        IReadOnlyCollection<string> lines)
+    public static Aliases Parse(IReadOnlyCollection<string> lines)
     {
         var dict = new Dictionary<string, IReadOnlyCollection<string>>();
 
         foreach (var line in lines)
             AddLine(dict, line);
 
-        return dict;
+        return new Aliases(dict);
     }
 
-    private const StringSplitOptions splitOptions = StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries;
+    private const StringSplitOptions splitOptions =
+        StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries;
 
     private static void AddLine(
         Dictionary<string, IReadOnlyCollection<string>> dict,
@@ -25,5 +32,35 @@ public static class Aliases
             var aliases = names.Except([name]).ToList();
             dict[name] = aliases;
         }
+    }
+
+    public IEnumerable<string> Keys => dict.Keys;
+
+    public IEnumerable<IReadOnlyCollection<string>> Values => dict.Values;
+
+    public int Count => dict.Count;
+
+    public IReadOnlyCollection<string> this[string key] => dict[key];
+
+    public bool ContainsKey(string key)
+    {
+        return dict.ContainsKey(key);
+    }
+
+    public bool TryGetValue(
+        string key,
+        [MaybeNullWhen(false)] out IReadOnlyCollection<string> value)
+    {
+        return dict.TryGetValue(key, out value);
+    }
+
+    public IEnumerator<KeyValuePair<string, IReadOnlyCollection<string>>> GetEnumerator()
+    {
+        return dict.GetEnumerator();
+    }
+
+    IEnumerator IEnumerable.GetEnumerator()
+    {
+        return ((IEnumerable)dict).GetEnumerator();
     }
 }

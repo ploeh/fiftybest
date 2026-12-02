@@ -10,7 +10,7 @@ public sealed class AliasesTests
             "Michel Bras,,Bras, Bras Restaurant  "
             ];
 
-        var actual = Aliases.Parse(lines);
+        Aliases actual = Aliases.Parse(lines);
 
         Assert.Equal(
             ["Frantzén/Lindeberg", "Frantzén"],
