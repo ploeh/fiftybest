@@ -57,12 +57,9 @@ public class RestaurantsModel(FiftyBestData data, AliasDictionary aliases) :
         }
 
         var rName = RestaurantName.FromUrlSegment(name);
-        var aliasGroup = data.Aliases.FirstOrDefault(
-            a => a.Key == rName.Name || a.Value.Contains(rName.Name));
-        var canonicalName = new RestaurantName(aliasGroup.Key ?? rName.Name);
         // Look up the restaurant based on the parameters, so as to avoid
         // cross-site scripting attacks. DON'T TRUST INPUT!
-        var id = new RestaurantId(new CityId(country, city), canonicalName);
+        var id = new RestaurantId(new CityId(country, city), rName);
         if (data.Restaurants.TryGetValue(id, out var rs))
         {
             Country = country;
