@@ -32,6 +32,12 @@ public sealed class AliasDictionary(
         }
     }
 
+    public static AliasDictionary Load(string fileName)
+    {
+        var lines = File.ReadAllLines(fileName);
+        return Parse(lines);
+    }
+
     public IEnumerable<string> Keys => dict.Keys;
 
     public IEnumerable<IReadOnlyCollection<string>> Values => dict.Values;
