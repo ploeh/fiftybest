@@ -225,8 +225,7 @@ public sealed class RestaurantsModelTests
             [
                 (2013, ["12,Frantzén/Lindeberg,Stockholm,Sweden"]),
                 (2019, ["16,Frantzén,Stockholm,Sweden"])
-            ],
-            ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
+            ]);
         var aliases = AliasDictionary.Parse(
             ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
         var sut = new RestaurantsModel(data, aliases);
@@ -259,8 +258,7 @@ public sealed class RestaurantsModelTests
             [
                 (2013, ["12,Frantzén/Lindeberg,Stockholm,Sweden"]),
                 (2019, ["16,Frantzén,Stockholm,Sweden"])
-            ],
-            ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
+            ]);
         var aliases = AliasDictionary.Parse(
             ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
         var sut = new RestaurantsModel(data, aliases);
@@ -278,8 +276,7 @@ public sealed class RestaurantsModelTests
     public void AliasAtAnotherLocationDoesNotResolve()
     {
         var data = FiftyBestData.Parse(
-            [(2013, ["12,Frantzén/Lindeberg,Stockholm,Sweden"])],
-            ["Frantzén,Frantzén/Lindeberg,Restaurant Frantzén"]);
+            [(2013, ["12,Frantzén/Lindeberg,Stockholm,Sweden"])]);
         var sut = new RestaurantsModel(data, AliasDictionary.Empty);
 
         sut.OnGet("Sweden", "Gothenburg", "Frantzén__slash__Lindeberg");

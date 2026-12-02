@@ -49,11 +49,8 @@ public sealed class FiftyBestData
     }
 
     public static FiftyBestData Parse(
-        IReadOnlyCollection<(ushort Year, IReadOnlyCollection<string> Lines)>
-            input,
-        IReadOnlyCollection<string>? aliases = null)
+        IReadOnlyCollection<(ushort Year, IReadOnlyCollection<string> Lines)> input)
     {
-        var canonicalNames = CanonicalNames(aliases);
         var entriesByYear = input
             .Select(t => KeyValuePair.Create(
                 t.Year,
@@ -72,45 +69,6 @@ public sealed class FiftyBestData
                     CultureInfo.InvariantCulture),
                 File.ReadAllLines(fileName).ReadOnly()))
             .ReadOnly();
-        var aliasPath = Path.Combine(path, "aliases.txt");
-        IReadOnlyCollection<string> aliases =
-            File.Exists(aliasPath)
-                ? File.ReadAllLines(aliasPath)
-                : [];
-        return Parse(input, aliases);
-    }
-
-    private static Dictionary<string, string> CanonicalNames(
-        IReadOnlyCollection<string>? aliases)
-    {
-        if (aliases is null || aliases.Count == 0)
-            return [];
-        return aliases
-            .Select(line => line.Split(
-                ',',
-                StringSplitOptions.TrimEntries |
-                StringSplitOptions.RemoveEmptyEntries))
-            .Where(parts => parts.Length > 1)
-            .SelectMany(parts => parts
-                .Skip(1)
-                .Select(alias => (alias, Canonical: parts[0])))
-            .ToDictionary(t => t.alias, t => t.Canonical);
-    }
-
-    private static Dictionary<string, IReadOnlyCollection<string>>
-        AliasesByCanonical(IReadOnlyCollection<string>? aliases)
-    {
-        if (aliases is null || aliases.Count == 0)
-            return [];
-        return aliases
-            .Select(line => line.Split(
-                ',',
-                StringSplitOptions.TrimEntries |
-                StringSplitOptions.RemoveEmptyEntries))
-            .Where(parts => parts.Length > 1)
-            .GroupBy(parts => parts[0])
-            .ToDictionary(
-                g => g.Key,
-                g => g.SelectMany(parts => parts.Skip(1)).ReadOnly());
+        return Parse(input);
     }
 }
