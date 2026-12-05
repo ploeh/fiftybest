@@ -64,4 +64,11 @@ public sealed class Streak : IReadOnlyCollection<Ranking>
     {
         return HashCode.Combine(rankings);
     }
+
+    public static IReadOnlyCollection<Streak> CreateMany(
+        ushort[] years,
+        Ranking[] rankings)
+    {
+        return [Create(years, rankings)];
+    }
 }

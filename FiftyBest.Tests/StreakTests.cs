@@ -54,4 +54,28 @@ public sealed class StreakTests
             rankingYears.Zip(ranks, (y, r) => new Ranking(y, r)).ToArray();
         Assert.Throws<ArgumentException>(() => Streak.Create(years, rankings));
     }
+
+    [Theory]
+    [InlineData(
+        new ushort[] { 2010, 2011, 2012 },
+        new ushort[] { 2010, 2011, 2012 },
+        new byte[] { 1, 1, 1 })]
+    [InlineData(
+        new ushort[] { 2011, 2010, 2012 }, // Unsorted years are okay
+        new ushort[] { 2010, 2011 }, // Not all years have rankings
+        new byte[] { 2, 48 })]
+    [InlineData(
+        new ushort[] { 2020, 2021, 2022 },
+        new ushort[] { 2021 }, // Singleton
+        new byte[] { 17 })]
+    public void ConsecutiveYearsFormSingleStreak(
+        ushort[] years,
+        ushort[] rankingYears,
+        byte[] ranks)
+    {
+        var rankings =
+            rankingYears.Zip(ranks, (y, r) => new Ranking(y, r)).ToArray();
+        var actual = Streak.CreateMany(years, rankings);
+        Assert.Single(actual);
+    }
 }
