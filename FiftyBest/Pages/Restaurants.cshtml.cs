@@ -67,19 +67,9 @@ public class RestaurantsModel(FiftyBestData data, AliasDictionary aliases) :
             Name = rName;
             Aliases = aliases.TryGetValue(rName.Name, out var a) ? a : [];
             Rankings = AddAliasRankings(country, city, rankings);
-
-            // A streak is a run of rankings from consecutive lists. Since
-            // the rankings are ordered by year, the position of a ranking's
-            // year among all years, less the position of the ranking
-            // itself, stays the same for as long as a streak lasts.
-            var years = data.EntriesByYear.Keys.Order().ToList();
-            var ss =
-                from t in Rankings.Index()
-                let r = t.Item
-                let lead = years.IndexOf(r.Year) - t.Index
-                group r by lead into g
-                select g.ReadOnly();
-            Streaks = ss.ReadOnly();
+            Streaks = Streak.CreateMany(
+                data.EntriesByYear.Keys.ReadOnly(),
+                Rankings);
         }
     }
 
