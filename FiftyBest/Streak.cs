@@ -66,9 +66,19 @@ public sealed class Streak : IReadOnlyCollection<Ranking>
     }
 
     public static IReadOnlyCollection<Streak> CreateMany(
-        ushort[] years,
-        Ranking[] rankings)
+        IReadOnlyCollection<ushort> years,
+        IReadOnlyCollection<Ranking> rankings)
     {
-        return [Create(years, rankings)];
+        // Since the rankings are ordered by year, the position of a ranking's
+        // year among all years, less the position of the ranking itself, stays
+        // the same for as long as a streak lasts.
+        var yrs = years.Order().ToList();
+        var ss =
+                from t in rankings.Index()
+                let r = t.Item
+                let lead = yrs.IndexOf(r.Year) - t.Index
+                group r by lead into g
+                select Create(yrs, g.ReadOnly());
+        return ss.ReadOnly();
     }
 }

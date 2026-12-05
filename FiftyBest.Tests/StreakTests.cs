@@ -75,7 +75,28 @@ public sealed class StreakTests
     {
         var rankings =
             rankingYears.Zip(ranks, (y, r) => new Ranking(y, r)).ToArray();
+
         var actual = Streak.CreateMany(years, rankings);
-        Assert.Single(actual);
+
+        var s = Assert.Single(actual);
+        Assert.Equal(rankings.OrderBy(r => r.Year), s);
+    }
+
+    [Fact]
+    public void YearOffTheListSplitsStreaks()
+    {
+        var years = Enumerable.Sequence<ushort>(2010, 2020, 1).ReadOnly();
+        var rankings = new[]
+        {
+            new Ranking(2015, 30),
+            new Ranking(2016, 25),
+            new Ranking(2018, 20),
+            new Ranking(2019, 15),
+            new Ranking(2020, 11)
+        };
+
+        var actual = Streak.CreateMany(years, rankings);
+
+        Assert.Equal(2, actual.Count);
     }
 }
