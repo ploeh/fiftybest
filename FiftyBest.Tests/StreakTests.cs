@@ -31,4 +31,27 @@ public sealed class StreakTests
         var actual = Streak.Create(years, rankings);
         Assert.Equal(rankings.OrderBy(r => r.Year), actual);
     }
+
+    [Theory]
+    [InlineData(
+        new ushort[] { 2000, 2001, 2002, 2003, 2004 },
+        new ushort[] { 2000, 2001,             2004 },
+        new byte[] { 1, 2, 1 })]
+    [InlineData(
+        new ushort[] { 2003, 2004, 2002, 2000, 2001 }, // Unsorted years are okay
+        new ushort[] { 2003, 2004,       2000, 2001 },
+        new byte[] {40, 41, 3, 15 })]
+    [InlineData(
+        new ushort[] { 2019, 2021, 2022 }, // Coronavirus gap year
+        new ushort[] { 2019,       2022 },
+        new byte[] { 3, 50 })]
+    public void CreateFailure(
+        ushort[] years,
+        ushort[] rankingYears,
+        byte[] ranks)
+    {
+        var rankings =
+            rankingYears.Zip(ranks, (y, r) => new Ranking(y, r)).ToArray();
+        Assert.Throws<ArgumentException>(() => Streak.Create(years, rankings));
+    }
 }

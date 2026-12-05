@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Ploeh.FiftyBest;
 
@@ -23,6 +24,22 @@ public sealed class Streak : IReadOnlyCollection<Ranking>
         IReadOnlyCollection<ushort> years,
         IReadOnlyCollection<Ranking> rankings)
     {
+        var indexedYears =
+            years.Order().Index().ToDictionary(t => t.Item, t => t.Index);
+        var rankingIndices = rankings
+            .OrderBy(r => r.Year)
+            .Select(r => indexedYears[r.Year]);
+        // Check that the indices are consecutive by verifying that all
+        // differences between adjacent indices are 1.
+        var isStreak = rankingIndices
+            .Zip(rankingIndices.Skip(1), (a, b) => b - a)
+            .All(diff => diff == 1);
+
+        if (!isStreak)
+            throw new ArgumentException(
+                "The rankings do not form a streak.",
+                nameof(rankings));
+
         return new Streak([.. rankings.OrderBy(r => r.Year)]);
     }
 
