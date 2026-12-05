@@ -1,0 +1,34 @@
+﻿using System.Linq;
+
+namespace Ploeh.FiftyBest.Tests;
+
+public sealed class StreakTests
+{
+    [Theory]
+    [InlineData(
+        new ushort[] { 2000, 2001, 2002 },
+        new ushort[] { 2000, 2001, 2002 },
+        new byte[] { 1, 2, 3 })]
+    [InlineData(
+        new ushort[] { 2000, 2001, 2002 },
+        new ushort[] { 2000, 2001 }, // Not all years have rankings
+        new byte[] { 3, 1 })]
+    [InlineData(
+        new ushort[] { 2019, 2021, 2022 }, // Coronavirus gap year
+        new ushort[] { 2019, 2021 },
+        new byte[] { 3, 3 })]
+    [InlineData(
+        new ushort[] { 2004, 2002, 2003 }, // Unsorted years are okay
+        new ushort[] { 2004, 2003 }, // Unsorted ranking years are okay
+        new byte[] { 3, 5 })]
+    public void CreateSuccess(
+        ushort[] years,
+        ushort[] rankingYears,
+        byte[] ranks)
+    {
+        var rankings =
+            rankingYears.Zip(ranks, (y, r) => new Ranking(y, r)).ToArray();
+        var actual = Streak.Create(years, rankings);
+        Assert.Equal(rankings.OrderBy(r => r.Year), actual);
+    }
+}
