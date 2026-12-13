@@ -2,3 +2,6 @@ Alain Ducasse,Alain Ducasse au Plaza Athénée
 Michel Bras,Bras,Bras Restaurant
 Restaurant Frantzén,Frantzén/Lindeberg,Frantzén
 Orfali Bros Bistro,Orfali Bros
+Le Quartier Français,The Tasting Room at Le Quartier Français
+Relae,Restaurant Relae
+Hotel de Ville,L'Hotel de Ville,L'Hotel de Ville - Philippe Rochat,Restaurant de l'Hotel de Ville
