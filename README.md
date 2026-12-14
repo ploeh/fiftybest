@@ -8,6 +8,11 @@ year, country, city, or name.
 The database runs entirely in server-side memory, due to its small size. At
 startup, the database is loaded from CSV files.
 
+If one restaurant was ranked under several location labels, add a direct mapping
+in `FiftyBest/Data/location-aliases.txt`. Each line is `country,restaurant,historical
+city,canonical city`. The mapping applies to that restaurant in the given country.
+The yearly views keep the labels used in the source lists.
+
 An instance is running on https://fiftybest.fnaah.dk/.
 
 ## Testing

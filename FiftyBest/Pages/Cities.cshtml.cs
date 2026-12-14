@@ -18,8 +18,8 @@ public sealed class CitiesModel(FiftyBestData data) : PageModel
 
         // Look up the city based on the parameters, so as to avoid cross-site
         // scripting attacks. DON'T TRUST INPUT.
-        var id = new CityId(country, city);
-        if (city is { } && data.Cities.TryGetValue(id, out var restaurants))
+        var id = data.ResolveCity(new CityId(country, city));
+        if (data.Cities.TryGetValue(id, out var restaurants))
         {
             Country = id.Country;
             City = id.Name;
