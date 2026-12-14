@@ -59,14 +59,14 @@ public class RestaurantsModel(FiftyBestData data, AliasDictionary aliases) :
         var rName = RestaurantName.FromUrlSegment(name);
         // Look up the restaurant based on the parameters, so as to avoid
         // cross-site scripting attacks. DON'T TRUST INPUT!
-        var id = new RestaurantId(new CityId(country, city), rName);
+        var id = data.ResolveLocation(new RestaurantId(new CityId(country, city), rName));
         if (data.Restaurants.TryGetValue(id, out var rankings))
         {
-            Country = country;
-            City = city;
+            Country = id.City.Country;
+            City = id.City.Name;
             Name = rName;
             Aliases = aliases.TryGetValue(rName.Name, out var a) ? a : [];
-            Rankings = AddAliasRankings(country, city, rankings);
+            Rankings = AddAliasRankings(id.City.Country, id.City.Name, rankings);
             Streaks = Streak.CreateMany(
                 data.EntriesByYear.Keys.ReadOnly(),
                 Rankings);
