@@ -48,6 +48,14 @@ public sealed class FiftyBestData
         Countries = cos.ToDictionary();
     }
 
+    public FiftyBestData Where(Func<FiftyBestEntry, bool> predicate)
+    {
+        return new FiftyBestData(
+            EntriesByYear.ToDictionary(
+                kvp => kvp.Key,
+                kvp => kvp.Value.Where(predicate).ReadOnly()));
+    }
+
     public static FiftyBestData Parse(
         IReadOnlyCollection<(ushort Year, IReadOnlyCollection<string> Lines)> input)
     {
