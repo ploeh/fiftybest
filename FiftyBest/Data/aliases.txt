@@ -2,3 +2,43 @@ Alain Ducasse,Alain Ducasse au Plaza Athénée
 Michel Bras,Bras,Bras Restaurant
 Restaurant Frantzén,Frantzén/Lindeberg,Frantzén
 Orfali Bros Bistro,Orfali Bros
+Schwarzwaldstube,Die Schwarzwaldstube
+Dieter Müller,Restaurant Dieter Müller,Dieter Mueller
+48 The Restaurant,48
+Maze,Maze (Gordon Ramsay)
+Hakkasan,Hakkasan Mayfair
+The River Café,River Café
+St John,St. John
+Sketch,Sketch Lecture Room & Library
+Sant Pau,Ruscalleda Sant Pau,Sant Pau-Carme Ruscalleda,San Pau
+Le Quartier Français,The Tasting Room at Le Quartier Français
+Relae,Restaurant Relae
+Hotel de Ville,L'Hotel de Ville,L'Hotel de Ville - Philippe Rochat,Restaurant de l'Hotel de Ville
+Jardine,Jardines
+Martin Berasategui,Martín Berasategui
+Combal.Zero,Combal Zero
+Maison Pic,Pic,Anne-Sophie Pic
+Asador Etxebarri,Etxebarri
+L'Atelier Saint Germain De Joël Robuchon,L'Atelier Saint-Germain de Joël Robuchon Paris,L'Atelier de Joël Robuchon Paris
+L'Atelier de Joël Robuchon,L'Atelier de Joël Robuchon at the Four Seasons
+Alléno Paris au Pavillon Ledoyen,Pavillon Ledoyen,Ledoyen
+L'Arpège,Arpège
+L'Épicure,Epicure
+Robuchon à Galera,Robuchon a Galera
+Schloss Schauenstein,Schauenstein
+Gästehaus Klaus Erfort,Gästehaus Erfort
+Varvary,Varvari
+Twins Garden,Twins
+Restaurant Tim Raue,Tim Raue
+Nerua Guggenheim Bilbao,Nerua
+Nihonryori Ryugin,Nihonryori RyuGin,RyuGin
+Restaurant Jan,Jan
+The Restaurant at Meadowood,Restaurant at Meadowood
+Café Pushkin,Pushkin
+Gaggan,Gaggan Anand
+ABaC,Abac,ABaC Restaurant Hotel
+Le Louis XV,Le Louis XV - Alain Ducasse,Alain Ducasse à l'Hôtel de Paris
+Troisgros,Maison Troisgros,La Maison Troisgros
+WD~50,WD-50,wd~50
+Akelarre,Akelare
+8 1/2 Otto e Mezzo Bombana,8½ Otto e Mezzo Bombana
