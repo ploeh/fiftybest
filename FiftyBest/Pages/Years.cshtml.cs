@@ -5,6 +5,8 @@ namespace Ploeh.FiftyBest.Pages;
 
 public class YearsModel(FiftyBestData data) : PageModel
 {
+    private readonly FiftyBestData data = data.Where(e => e.Rank <= 50);
+
     public ushort Year { get; private set; }
     public ushort FirstYear => data.EntriesByYear.Keys.Min();
 

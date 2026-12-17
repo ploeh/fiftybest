@@ -5,6 +5,8 @@ namespace Ploeh.FiftyBest.Pages;
 
 public sealed class CountriesModel(FiftyBestData data) : PageModel
 {
+    private readonly FiftyBestData data = data.Where(e => e.Rank <= 50);
+
     public string? Country { get; private set; }
     public IReadOnlyCollection<string> Countries =>
         data.Countries.Keys.ReadOnly();

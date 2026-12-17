@@ -5,6 +5,8 @@ namespace Ploeh.FiftyBest.Pages;
 
 public sealed class CitiesModel(FiftyBestData data) : PageModel
 {
+    private readonly FiftyBestData data = data.Where(e => e.Rank <= 50);
+
     public string? Country { get; private set; }
     public string? City { get; private set; }
     public IReadOnlyCollection<Restaurant> Restaurants { get; private set; } =

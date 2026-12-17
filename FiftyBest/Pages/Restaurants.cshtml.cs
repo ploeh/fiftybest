@@ -5,6 +5,8 @@ namespace Ploeh.FiftyBest.Pages;
 public class RestaurantsModel(FiftyBestData data, AliasDictionary aliases) :
     PageModel
 {
+    private readonly FiftyBestData data = data.Where(e => e.Rank <= 50);
+
     public string? Country { get; private set; }
     public string? City { get; private set; }
     public RestaurantName? Name { get; private set; }
