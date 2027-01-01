@@ -12,6 +12,32 @@
     <p>
         The present website offers a browsable database of the 50 best restaurants, enabling you to look up restaurants by <a asp-area="" asp-page="/Countries" asp-route-country="">country</a>, <a asp-area="" asp-page="/Cities" asp-route-country="" asp-route-city="">city</a>, <a asp-area="" asp-page="/Years">year</a>, or <a asp-area="" asp-page="/Restaurants" asp-route-country="" asp-route-city="" asp-route-name="">name</a> It also contains historical data for all previous years the awards have been given.
     </p>
+    @if (Model.MostEntries > 0)
+    {
+        var records = new[]
+        {
+            ("Longest streak", Model.LongestStreak, "in a row", Model.StreakLeaders),
+            ("Most appearances", Model.MostEntries, "in total", Model.EntryLeaders)
+        };
+        <div class="row my-4">
+            @foreach (var (title, count, qualifier, leaders) in records)
+            {
+                <section class="col-md-6">
+                    <h2>@title</h2>
+                    <p><strong>@count</strong> top 50 @(count == 1 ? "appearance" : "appearances") @qualifier</p>
+                    <ul class="list-unstyled">
+                        @foreach (var restaurant in leaders)
+                        {
+                            <li class="mb-2">
+                                <a asp-page="/Restaurants" asp-route-country="@restaurant.City.Country" asp-route-city="@restaurant.City.Name" asp-route-name="@restaurant.Name.ToUrlSegment()">@restaurant.Name.Name</a>
+                                (@restaurant.City.Name, @restaurant.City.Country)
+                            </li>
+                        }
+                    </ul>
+                </section>
+            }
+        </div>
+    }
     <h2>Fair use?</h2>
     <p>
         This website is not affiliated with the organization behind The 50. This website is a non-commercial project, and is intended to be used as an additional resource that enhances the utility of The 50. The data originates from The 50, but is organized for enhanced usability.
